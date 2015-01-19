@@ -29,11 +29,10 @@
     - 4.1.2 [Optional timestamp argument](#tstamp-arg)
     - 4.1.3 [Tracker method return values](#return-values)
   - 4.2 [`trackScreenView()`](#screen-view)
-  - 4.3 [`trackPageView()`](#page-view)
-  - 4.4 [`trackEcommerceTransaction()`](#ecommerce-transaction)
-    - 4.4.1 [`TransactionItem`](#ecommerce-transactionitem)
-  - 4.5 [`trackStructuredEvent()`](#struct-event)
-  - 4.6 [`trackUnstructuredEvent()`](#unstruct-event)
+  - 4.3 [`trackEcommerceTransaction()`](#ecommerce-transaction)
+    - 4.3.1 [`TransactionItem`](#ecommerce-transactionitem)
+  - 4.4 [`trackStructuredEvent()`](#struct-event)
+  - 4.5 [`trackUnstructuredEvent()`](#unstruct-event)
 - 5 [Sending event: `Emitter`](#emitters)
   - 5.1 [Using a buffer](#buffer)
   - 5.2 [Choosing the HTTP method](#http-method)
@@ -227,7 +226,7 @@ s.setViewport(300, 200)
 <a name="set-color-depth" />
 ### 3.5 Set color depth with `setColorDepth`
 
-If your AS3 code has access to the bit depth of the device's color palette for displaying images (by calling javascript's screen.colorDepth via [ExternalInterface](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html)), then you can pass this in to Snowplow too:
+If your AS3 code has access to the bit depth of the device's color palette for displaying images (by calling Javascript's screen.colorDepth via [ExternalInterface](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html)), then you can pass this in to Snowplow too:
 
 ```java
 s.setColorDepth( {{BITS PER PIXEL}} )
@@ -279,14 +278,13 @@ s.setLanguage('en')
 <a name="events" />
 ## 4. Tracking specific events
 
-Snowplow has been built to enable you to track a wide range of events that occur when users interact with your websites and apps. We are constantly growing the range of functions available in order to capture that data more richly.
+Snowplow has been built to enable you to track a wide range of events that occur when users interact with your Flash apps. We are constantly growing the range of functions available in order to capture that data more richly.
 
-Tracking methods supported by the Java Tracker at a glance:
+Tracking methods supported by the AS3 Tracker at a glance:
 
 | **Function**                                                | **Description*                                         |
 |------------------------------------------------------------:|:-------------------------------------------------------|
 | [`trackScreenView()`](#screen-view)                         | Track the user viewing a screen within the application |
-| [`trackPageView()`](#page-view)                             | Track and record views of web pages.                   |
 | [`trackEcommerceTransaction()`](#ecommerce-transaction)     | Track an ecommerce transaction and its items           |
 | [`trackStructuredEvent()`](#struct-event)                   | Track a Snowplow custom structured event               |
 | [`trackUnstructuredEvent()`](#unstruct-event)               | Track a Snowplow custom unstructured event             |
@@ -303,16 +301,13 @@ All events are tracked with specific methods on the tracker instance, of the for
 <a name="custom-contexts" />
 ### 4.1.1 Custom contexts
 
-In short, custom contexts let you add additional information about the circumstances surrounding an event in the form of a Map object. Each tracking method accepts an additional optional contexts parameter after all the parameters specific to that method:
+In short, custom contexts let you add additional information about the circumstances surrounding an event in the form of an Object. Each tracking method accepts an additional optional contexts parameter after all the parameters specific to that method:
 
 ```java
-t1.trackPageView(String pageUrl, String pageTitle, String referrer);
-t1.trackPageView(String pageUrl, String pageTitle, String referrer, List<SchemaPayload> context);
-t1.trackPageView(String pageUrl, String pageTitle, String referrer, double timestamp);
-t1.trackPageView(String pageUrl, String pageTitle, String referrer, List<SchemaPayload> context, double timestamp);
+t1.trackScreenView(name:String, id:String, context:Array, timestamp:Number);
 ```
 
-The `context` argument should consist of a `List` of `SchemaPayload` representing an array of one or more contexts. The format of each individual context element is the same as for an [unstructured event](#unstruct-event).
+The `context` argument should consist of a `Array` of `SchemaPayload` representing an array of one or more contexts. The format of each individual context element is the same as for an [unstructured event](#unstruct-event).
 
 If a visitor arrives on a page advertising a movie, the context dictionary might look like this:
 
@@ -327,7 +322,7 @@ If a visitor arrives on a page advertising a movie, the context dictionary might
 }
 ```
 
-Note that even if there is only one custom context attached to the event, it still needs to be placed in an array.
+Note that even if there is only one custom context attached to the event, it still needs to be placed in an Array.
 
 [Back to top](#top)
 
@@ -338,10 +333,7 @@ In all the trackers, we offer a way to set the timestamp if you want the event t
 
 Here is an example:
 ```java
-t1.trackPageView("www.page.com", "Example Page", "www.referrer.com");
-t1.trackPageView("www.page.com", "Example Page", "www.referrer.com", contextArray);
-t1.trackPageView("www.page.com", "Example Page", "www.referrer.com", contextArray, 12348567890);
-t1.trackPageView("www.page.com", "Example Page", "www.referrer.com", 12348567890);
+t1.trackScreenView("HUD > Save Game", "screen23", contextList, 123456789);
 ```
 
 [Back to top](#top)
@@ -362,44 +354,19 @@ Use `trackScreenView()` to track a user viewing a screen (or equivalent) within 
 |-------------:|:------------------------------------|:--------------|:------------------------|
 | `name`       | Human-readable name for this screen | No            | String                  |
 | `id`         | Unique identifier for this screen   | No            | String                  |
-| `context`    | Custom context for the event        | No            | List<SchemaPayload>      |
-| `timestamp`  | Optional timestamp for the event    | No            | Long                    |
+| `context`    | Custom context for the event        | No            | Array<SchemaPayload>    |
+| `timestamp`  | Optional timestamp for the event    | No            | int                    |
 
 Example:
 
 ```java
-t1.trackScreenView("HUD > Save Game", "screen23");
-t1.trackScreenView("HUD > Save Game", contextList, 123456);
-```
-
-[Back to top](#top)
-
-<a name="page-view" />
-### 4.3 Track pageviews with `trackPageView()`
-
-If you are using Java servlet technology or similar to serve webpages to a browser, you can use `trackPageView()` to track a user viewing a page within your app.
-
-Arguments are:
-
-| **Argument** | **Description**                      | **Required?** | **Validation**          |
-|-------------:|:-------------------------------------|:--------------|:------------------------|
-| `page_url`   | The URL of the page                  | Yes           | String                  |
-| `page_title` | The title of the page                | Yes           | String                  |
-| `referrer`   | The address which linked to the page | Yes           | String                  |
-| `context`    | Custom context for the event         | No            | List<SchemaPayload>      |
-| `timestamp`  | Optional timestamp for the event     | No            | Long                    |
-
-Example:
-
-```java
-t1.trackPageView("www.example.com", "example", "www.referrer.com", contextList);
-t1.trackPageView("www.example.com", "example", "www.referrer.com");
+t1.trackScreenView("HUD > Save Game", "screen23", contextList, 123456);
 ```
 
 [Back to top](#top)
 
 <a name="ecommerce-transaction" />
-### 4.4 Track ecommerce transactions with `trackEcommerceTransaction()`
+### 4.3 Track ecommerce transactions with `trackEcommerceTransaction()`
 
 Use `trackEcommerceTransaction()` to track an ecommerce transaction.
 
@@ -425,7 +392,7 @@ The `items` argument is a `List` of individual `TransactionItem` elements repres
 [Back to top](#top)
 
 <a name="ecommerce-transactionitem" />
-### 4.4.1 Ecommerce TransactionItem with `trackEcommerceTransaction()`
+### 4.3.1 Ecommerce TransactionItem with `trackEcommerceTransaction()`
 
 To instantiate a TransactionItem in your code, simply use the following constructor signature:
 
@@ -458,7 +425,7 @@ t1.trackEcommerceTransaction("6a8078be", 300, "my_affiliate", 30, 10, "Boston", 
 [Back to top](#top)
 
 <a name="struct-event" />
-### 4.5 Track structured events with `trackStructuredEvent()`
+### 4.4 Track structured events with `trackStructuredEvent()`
 
 Use `trackStructuredEvent()` to track a custom event happening in your app which fits the Google Analytics-style structure of having up to five fields (with only the first two required):
 
@@ -482,7 +449,7 @@ t1.trackStructuredEvent("shop", "add-to-basket", "Add To Basket", "pcs", 2, 1234
 [Back to top](#top)
 
 <a name="unstruct-event" />
-### 4.6 Track unstructured events with `trackUnstructuredEvent()`
+### 4.5 Track unstructured events with `trackUnstructuredEvent()`
 
 Custom unstructured events are a flexible tool that enable Snowplow users to define their own event types and send them into Snowplow.
 
