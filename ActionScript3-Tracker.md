@@ -9,14 +9,13 @@
 - 1. [Overview](#overview)  
 - 2. [Initialization](#init)  
   - 2.1 [Importing the module](#importing)
-  - 2.2 [Understanding the module structure](#structure)
-  - 2.3 [Creating a tracker](#create-tracker)
-    - 2.3.1 [`emitter`](#emitter)  
-    - 2.3.2 [`subject`](#subject)
-    - 2.3.3 [`namespace`](#namespace)
-    - 2.3.4 [`appId`](#app-id)
-    - 2.3.5 [`base64Encoded`](#base64)
-    - 2.3.6 [`setPlatform`](#set-platform)
+  - 2.2 [Creating a tracker](#create-tracker)
+    - 2.2.1 [`emitter`](#emitter)  
+    - 2.2.2 [`subject`](#subject)
+    - 2.2.3 [`namespace`](#namespace)
+    - 2.2.4 [`appId`](#app-id)
+    - 2.2.5 [`base64Encoded`](#base64)
+    - 2.2.6 [`setPlatform`](#set-platform)
 - 3. [Adding extra data: the Subject class](#add-data)
   - 3.2 [`setUserId`](#set-user-id)
   - 3.3 [`setScreenResolution`](#set-screen-resolution)
@@ -73,7 +72,7 @@ That's it - you are now ready to initialize a Tracker instance.
 [Back to top](#top)
 
 <a name="create-tracker" />
-### 2.3 Creating a Tracker
+### 2.2 Creating a Tracker
 
 To instantiate a tracker in your code (can be global or local to the process being tracked) simply instantiate the `Tracker` interface with one of the following:
 
@@ -100,35 +99,35 @@ Tracker t2 = new Tracker(emitter, "AF003", "buttfront");
 | `base64Encoded`   | Whether to enable [base 64 encoding][base64] | No (Default true) |
 
 <a name="emitter" />
-#### 2.3.1 `emitter`
+#### 2.2.1 `emitter`
 
 The emitter to which the tracker will send events. See [Emitters](#emitter) for more on emitter configuration.
 
 <a name="subject" />
-#### 2.3.2 `subject`
+#### 2.2.2 `subject`
 
 The user which the Tracker will track. This should be an instance of the [Subject](#subject) class. You don't need to set this during Tracker construction; you can use the `Tracker.setSubject` method afterwards. In fact, you don't need to create a subject at all. If you don't, though, your events won't contain user-specific data such as timezone and language.
 
 
 <a name="namespace" />
-#### 2.3.3 `namespace`
+#### 2.2.3 `namespace`
 
 If provided, the `namespace` argument will be attached to every event fired by the new tracker. This allows you to later identify which tracker fired which event if you have multiple trackers running.
 
 <a name="app-id" />
-#### 2.3.4 `appId`
+#### 2.2.4 `appId`
 
 The `appId` argument lets you set the application ID to any string.
 
 <a name="base64" />
-#### 2.3.5 `base64Encoded`
+#### 2.2.5 `base64Encoded`
 
 By default, unstructured events and custom contexts are encoded into Base64 to ensure that no data is lost or corrupted. You can turn encoding on or off using the Boolean `base64Encoded` argument.
 
 [Back to top](#top)
 
 <a name="set-platform" />
-### 2.3.6 Change the tracker's platform with `setPlatform`
+### 2.2.6 Change the tracker's platform with `setPlatform`
 
 You can change the platform by calling:
 
