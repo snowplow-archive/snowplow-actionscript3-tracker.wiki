@@ -62,21 +62,13 @@ Assuming you have completed the [[Actionscript 3 Tracker Setup]] for your projec
 <a name="importing" />
 ### 2.1 Importing the module
 
-Import the Java Tracker's classes into your Java code like so:
+Import the AS3 Tracker's classes into your AS3 code like so:
 
 ```java
 import com.snowplowanalytics.snowplow.tracker.*;
 ```
 
 That's it - you are now ready to initialize a Tracker instance. 
-
-[Back to top](#top)
-
-<a name="structure" />
-### 2.2 Understanding the module structure
-
-As we've mentioned in the setup guides, the Android and Java Tracker are based off a Java core library. This means that you'll find a set the core libraries in `com.snowplowanalytics.snowplow.tracker.core.*`. 
-For example, if you're using the Android Tracker you would use the classes in `com.snowplowanalytics.snowplow.tracker.android.*`, since it would contain class overrides specific to Android. If the class doesn't exist in that module (mostly enums), you can use the ones in the `core` package instead.
 
 [Back to top](#top)
 
