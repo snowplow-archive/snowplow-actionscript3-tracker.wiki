@@ -1,11 +1,10 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow technical documentation) > [**Trackers**](trackers) > Actionscript 3 Tracker
+[**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow technical documentation) > [**Trackers**](trackers) > Actionscript 3 (AS3) Tracker
 
 ## Contents
 
 - 1. [Overview](#overview)  
-  - 1.1 [Android specific](#android-specific)
 - 2. [Initialization](#init)  
   - 2.1 [Importing the module](#importing)
   - 2.2 [Understanding the module structure](#structure)
@@ -47,25 +46,16 @@
 <a name="overview" />
 ## 1. Overview
 
-The [Snowplow Java Tracker](https://github.com/snowplow/snowplow-java-tracker) allows you to track Snowplow events from your Java-based desktop and server apps, servlets and games. It supports JDK6+.
+The [Snowplow Actionscript 3 (AS3) Tracker](https://github.com/snowplow/snowplow-actionscript3-tracker) allows you to track Snowplow events from a Flash movie or Adobe AIR app.
 
-The [Snowplow Android Tracker](https://github.com/snowplow/snowplow-android-tracker) allows you to track Snowplow events from your Android applications and games. It supports applications using the Android SDK 11 and above.
-
-The tracker should be straightforward to use if you are comfortable with Java development; its API is modelled after Snowplow's [[Python Tracker]] so any prior experience with that tracker is helpful but not necessary. If you haven't already, have a look at the [[Java Tracker Setup]] or [[Android Tracker Setup]] guide before continuing.
-
-[Back to top](#top)
-
-<a name="android-specific" />
-### 1.1 Android specific
-
-The Android Tracker is based off of the Java Tracker core library which is the same library used by the Java Tracker. Hence, they both very similar in features and with a few differences in them. For sections of this documentation which only apply to Android, we will flag with a sub-section, **Android Only**.
+The tracker should be straightforward to use if you are comfortable with AS3 development; its API is modeled after Snowplow's [[Java Tracker]] so any prior experience with that tracker is helpful but not necessary. If you haven't already, have a look at the [[Java Tracker Setup]] guide before continuing.
 
 [Back to top](#top)
 
 <a name="init" />
 ## 2 Initialization
 
-Assuming you have completed the [[Android Tracker Setup]] or [[Java Tracker Setup]] for your project, you are now ready to initialize the Android/Java Tracker.
+Assuming you have completed the [[Actionscript 3 Tracker Setup]] for your project, you are now ready to initialize the AS3 Tracker.
 
 <a name="importing" />
 ### 2.1 Importing the module
