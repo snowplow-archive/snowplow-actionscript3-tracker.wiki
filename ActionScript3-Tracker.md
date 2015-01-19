@@ -47,9 +47,9 @@
 <a name="overview" />
 ## 1. Overview
 
-The [Snowplow Actionscript 3 (AS3) Tracker](https://github.com/snowplow/snowplow-actionscript3-tracker) allows you to track Snowplow events from a Flash movie or Adobe AIR app.
+The [Snowplow Actionscript 3 (AS3) Tracker](https://github.com/snowplow/snowplow-actionscript3-tracker) allows you to track Snowplow events from a Flash movie, Flex application or Adobe AIR application.
 
-The tracker should be straightforward to use if you are comfortable with AS3 development; its API is modeled after Snowplow's [[Java Tracker]] so any prior experience with that tracker is helpful but not necessary. If you haven't already, have a look at the [[Java Tracker Setup]] guide before continuing.
+The tracker should be straightforward to use if you are comfortable with AS3 development.
 
 [Back to top](#top)
 
@@ -65,6 +65,8 @@ Import the AS3 Tracker's classes into your AS3 code like so:
 
 ```java
 import com.snowplowanalytics.snowplow.tracker.*;
+import com.snowplowanalytics.snowplow.tracker.emitter.*;
+import com.snowplowanalytics.snowplow.tracker.payload.*;
 ```
 
 That's it - you are now ready to initialize a Tracker instance. 
@@ -77,25 +79,22 @@ That's it - you are now ready to initialize a Tracker instance.
 To instantiate a tracker in your code (can be global or local to the process being tracked) simply instantiate the `Tracker` interface with one of the following:
 
 ```java
-Tracker(Emitter emitter, String namespace, String appId)
-Tracker(Emitter emitter, Subject subject, String namespace, String appId)
-Tracker(Emitter emitter, String namespace, String appId, boolean base64Encoded)
-Tracker(Emitter emitter, Subject subject, String namespace, String appId, boolean base64Encoded)
+Tracker(emitter:Emitter, namespace:String, appId:String, subject:Subject, stage:Stage = null, base64Encoded:Boolean = true)
 ```
 
 For example:
 
 ```java
-Tracker t1 = new Tracker(emitter, user1Subject, "AF003", "buttfront", true);
-Tracker t2 = new Tracker(emitter, "AF003", "buttfront");
+var t1:Tracker = new Tracker(emitter, "AF003", "buttfront", user1Subject, this.stage, true);
 ```
 
 | **Argument Name** | **Description**                              |    **Required?**  |
 |------------------:|:---------------------------------------------|:------------------|
 | `emitter`         | The Emitter object you create                | Yes               |
-| `subject`         | The subject that defines a user              | No                |
-| `namespace`       | The name of the tracker instance             | Yes               |
+| `namespace`       | The name of the Tracker instance             | Yes               |
 | `appId`           | The application ID                           | Yes               |
+| `subject`         | The Subject that defines a user              | No (default null) |
+| `stage`           | The stage property of a DisplayObject        | No (Default null) |
 | `base64Encoded`   | Whether to enable [base 64 encoding][base64] | No (Default true) |
 
 <a name="emitter" />
@@ -163,7 +162,7 @@ s1.setScreenResolution(1920, 1080);
 
 After that, you can add your Subject to your Tracker like so:
 ```java
-Tracker(emitter, s1, namespace, appId);
+Tracker(emitter, namespace, appId, s1);
 // OR
 t1.setSubject(s1);
 ```
@@ -190,7 +189,7 @@ s1.setUserId("alexd")
 <a name="set-screen-resolution" />
 ### 3.3 Set screen resolution with `setScreenResolution`
 
-If your Java code has access to the device's screen resolution, then you can pass this in to Snowplow too:
+If you wish to track the device's screen resolution, then you can pass this in to Snowplow too:
 
 ```java
 t1.setScreenResolution( {{WIDTH}}, {{HEIGHT}} )
@@ -202,12 +201,14 @@ Both numbers should be positive integers; note the order is width followed by he
 t1.setScreenResolution(1366, 768)
 ```
 
+You can get these values by referencing flash.system.Capabilities.screenResolutionX and flash.system.Capabilities.screenResolutionY.
+
 [Back to top](#top)
 
 <a name="set-viewport-dimensions" />
 ### 3.4 Set viewport dimensions with `setViewport`
 
-If your Java code has access to the viewport dimensions, then you can pass this in to Snowplow too:
+If your AS3 code has access to the viewport dimensions (by calling Javascript code through ExternalInterface), then you can pass this in to Snowplow too:
 
 ```java
 s.setViewport( {{WIDTH}}, {{HEIGHT}} )
