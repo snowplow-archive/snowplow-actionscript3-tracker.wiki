@@ -201,14 +201,16 @@ Both numbers should be positive integers; note the order is width followed by he
 t1.setScreenResolution(1366, 768)
 ```
 
-You can get these values by referencing flash.system.Capabilities.screenResolutionX and flash.system.Capabilities.screenResolutionY.
+You can get these values by referencing [flash.system.Capabilities.screenResolutionX](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/system/Capabilities.html#screenResolutionX) and [flash.system.Capabilities.screenResolutionY](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/system/Capabilities.html#screenResolutionY), although they will only reflect the dimensions of the main screen.
+
+Alternatively, if your AS3 code has script access via [ExternalInterface](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html), you can use Javascript to query these values from the browser or other player context.
 
 [Back to top](#top)
 
 <a name="set-viewport-dimensions" />
 ### 3.4 Set viewport dimensions with `setViewport`
 
-If your AS3 code has access to the viewport dimensions (by calling Javascript code through ExternalInterface), then you can pass this in to Snowplow too:
+If your AS3 code has access to the viewport dimensions (by calling Javascript code through [ExternalInterface](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html)), then you can pass this in to Snowplow too:
 
 ```java
 s.setViewport( {{WIDTH}}, {{HEIGHT}} )
@@ -225,7 +227,7 @@ s.setViewport(300, 200)
 <a name="set-color-depth" />
 ### 3.5 Set color depth with `setColorDepth`
 
-If your Java code has access to the bit depth of the device's color palette for displaying images, then you can pass this in to Snowplow too:
+If your AS3 code has access to the bit depth of the device's color palette for displaying images (by calling javascript's screen.colorDepth via [ExternalInterface](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html)), then you can pass this in to Snowplow too:
 
 ```java
 s.setColorDepth( {{BITS PER PIXEL}} )
