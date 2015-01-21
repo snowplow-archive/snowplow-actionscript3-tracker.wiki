@@ -505,7 +505,7 @@ For more on JSON schema, see the [blog post] [self-describing-jsons].
 Events are sent using an `Emitter` class. You can initialize an class with a collector endpoint URL and optionally choose the http POST method instead of GET.
 
 ```java
-Emitter(String URI, HttpMethod httpMethod)
+Emitter(uri:string, httpMethod:String)
 ```
 
 For example:
@@ -517,8 +517,8 @@ var e2:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net", URLRequestMethod.P
 
 | **Argument Name** | **Description**                                                             |    **Required?**  |
 |------------------:|:----------------------------------------------------------------------------|:------------------|
-| `URI`             | The collector endpoint URI events will be sent to                           | Yes               |
-| `httpMethod`      | The HTTP method events should be sent                                       | No                |
+| `uri`             | The collector endpoint URI events will be sent to                           | Yes               |
+| `httpMethod`      | The HTTP method to use when sending events                                  | No                |
 
 
 <a name="buffer" />
