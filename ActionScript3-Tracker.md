@@ -480,146 +480,90 @@ For more on JSON schema, see the [blog post] [self-describing-jsons].
 <a name="emitters" />
 ## 5. Sending event: `Emitter`
 
-Events are sent using an `Emitter` class. You can initialize an class with a collector endpoint URL with various options to choose how these events should be sent.
-Here are the Emitter interfaces that can be used:
+Events are sent using an `Emitter` class. You can initialize an class with a collector endpoint URL and optionally choose the http POST method instead of GET.
 
 ```java
-Emitter(String URI)
 Emitter(String URI, HttpMethod httpMethod)
-Emitter(String URI, RequestCallback callback)
-Emitter(String URI, HttpMethod httpMethod, RequestCallback callback)
 ```
 
 For example:
 
 ```java
-Emitter e1 = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
-Emitter e2 = new Emitter("d3rkrsqld9gmqf.cloudfront.net", HttpMethod.POST);
-Emitter e3 = new Emitter("d3rkrsqld9gmqf.cloudfront.net", new RequestCallback() {...});
-Emitter e4 = new Emitter("d3rkrsqld9gmqf.cloudfront.net", HttpMethod.POST, new RequestCallback() {...});
+var e1:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
+var e2:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net", URLRequestMethod.POST);
 ```
 
 | **Argument Name** | **Description**                                                             |    **Required?**  |
 |------------------:|:----------------------------------------------------------------------------|:------------------|
 | `URI`             | The collector endpoint URI events will be sent to                           | Yes               |
 | `httpMethod`      | The HTTP method events should be sent                                       | No                |
-| `callback`        | Lets you pass a callback class to handle succes/failure in sending events.  | No                |
 
-### Android Only
-
-For Android, the Emitter class is virtually the same in the way it is instantiated with the addition of an extra parameter to accept a [`Context`](https://developer.android.com/reference/android/content/Context.html).
-The `Context` is used for caching events in an [SQLite database](http://developer.android.com/reference/android/database/sqlite/SQLiteOpenHelper.html) in order to avoid losing events to network related issues.
-
-Here are what the Emitter interfaces for Android looks like:
-
-```java
-Emitter(String URI, Context context)
-Emitter(String URI, Context context, HttpMethod httpMethod)
-Emitter(String URI, Context context, RequestCallback callback)
-Emitter(String URI, HttpMethod httpMethod, RequestCallback callback, Context context)
-```
-
-For example, if you're creating an Emitter in an [`Activity`](https://developer.android.com/reference/android/app/Activity.html) class:
-```java
-Emitter e1 = new Emitter("snowplow-collector.acme.com", this);
-Emitter e2 = new Emitter("snowplow-collector.acme.com", this, HttpMethod.POST);
-Emitter e3 = new Emitter("snowplow-collector.acme.com", this, new RequestCallback() {...});
-Emitter e4 = new Emitter("snowplow-collector.acme.com", this, HttpMethod.POST, new RequestCallback() {...});
-```
-
-| **Argument Name** | **Description**                                                             |    **Required?**  |
-|------------------:|:----------------------------------------------------------------------------|:------------------|
-| `URI`             | The collector endpoint URI events will be sent to                           | Yes               |
-| `context`         | Used to use to open or create an SQLite database                            | Yes               |
-| `httpMethod`      | The HTTP method events should be sent                                       | No                |
-| `callback`        | Lets you pass a callback class to handle succes/failure in sending events.  | No                |
-
-
-[Back to top](#top)
 
 <a name="buffer" />
 ### 5.1 Using a buffer
 
-A buffer is used to group events together in bulk before sending them. This is especially handy to reduce network usage. By default, the Emitter buffers up to 10 events before sending them. You can change this to send evenets instantly as soon as they are created like so:
+A buffer is used to group events together in bulk before sending them. This is useful to reduce network usage. By default, the AS3 Emitter does not buffer, but instead sends events instantly as soon as they are created. You can use a buffer instead by calling setBufferOption with the number of events to batch together in the buffer:
 
 ```java
-Emitter e1 = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
-e1.setBufferOption(BufferOption.Instant);
-// OR
-e1.setBufferOption(BufferOption.Default);
+var e1:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
+e1.setBufferOption(BufferOption.BATCH);
 ```
 
-Here are all the posibile options that you can use:
+There are two predefined constants but you can use any integer value:
 
-|  **Option**  | **Description**                                    |
-|-------------:|:---------------------------------------------------|
-| `Instant`    | Events are sent as soon as they are created        |
-| `Default`    | Sends events in a group when 10 events are created |
+|  **Option**             | **Description**                                        |
+|------------------------:|:-------------------------------------------------------|
+| BufferOption.DEFAULT    | 1. Events are sent as soon as they are created         |
+| BufferOption.BATCH      | 10. Sends events in a group when 10 events are created |
 
 [Back to top](#top)
 
 <a name="http-method" />
 ###  5.2 Choosing the HTTP method
 
-Snowplow supports receiving events via GET requests, but will soon have POST support. In a GET request, each event is sent in individual request. With POST requests, events are bundled together in one request.
+Snowplow supports receiving events via GET and POST requests. In a GET request, each event is sent in individual request. With POST requests, events are bundled together in one request.
 
 You can set the HTTP method in the Emitter constructor:
 ```java
-Emitter e1 = new Emitter("d3rkrsqld9gmqf.cloudfront.net", HttpMethod.POST);
+var e1:Emitter = new Emitter("d3rkrsqld9gmqf.cloudfront.net", URLRequestMethod.POST);
 ```
 
-Here are all the posibile options that you can use:
+The default method is GET.
 
-|  **Option**  | **Description**                                    |
-|-------------:|:---------------------------------------------------|
-| `GET`        | Sends events as GET requests                       |
-| `POST`       | Sends events as POST requests                      |
+Actionscript provides standard constants for the two options in the URLRequestMethod class:
+
+URLRequestMethod.GET
+URLRequestMethod.POST
 
 [Back to top](#top)
 
 <a name="http-request" />
 ###  5.3 Method of sending HTTP requests
 
-An Emitter sends requests synchronously by default. If you want events to be sent asynchronously you can set this using `setRequestMethod(RequestMethod)`:
-
-```java
-Emitter e1 = new Emitter("d3rkrsqld9gmqf.cloudfront.net");
-e1.setRequestMethod(RequestMethod.Asynchronous);
-```
-
-Here are all the possible options that you can use:
-
-|  **Option**    | **Description**               |
-|---------------:|:------------------------------|
-| `Synchronous`  | Sends events synchronously    |
-| `Asynchronous` | Sends events asynchronously   |
-
-### Android Only
-
-For Android, we only send events asynchronously so we've deprecated the `setRequestMethod` method.
+An AS3 Emitter sends requests asynchronously. Flash does not support synchronous requests.
 
 [Back to top](#top)
 
 <a name="http-callback" />
 ###  5.4 Emitter callback
 
-If an event fails to send because of a network issue, you can choose to handle the failure case with a callback class to react accordingly. The callback class needs to implement the `EmitterCallback` interface in order to do so. Here is a sample bit of code to show how it could work:
+The AS3 Emitter dispatches events when it succeeds or fails to flush the buffer. 
+
+You can register event listeners for these events if you need to handle the success or failure case. Here is a sample bit of code to show how it could work:
 
 ```java
-Emitter emitter = new Emitter(testURL, HttpMethod.GET, new RequestCallback() {
-  @Override
-  public void onSuccess(int bufferLength) {
-    System.out.println("Buffer length for POST/GET:" + bufferLength);
+var emitter:Emitter = new Emitter(testURL);
+emitter.addEventListener(EmitterEvent.SUCCESS, function(bufferLength:int) {
+    trace("Buffer length for POST/GET:" + bufferLength);
   }
-
-  @Override
-  public void onFailure(int successCount, List<Payload> failedEvent) {
-    System.out.println("Failure, successCount: " + successCount + "\nfailedEvent:\n" + failedEvent.toString());
+);
+emitter.addEventListener(EmitterEvent.FAILURE, function (successCount:int, failedEvents:Array, errorString:String) {
+    trace("Failure, successCount: " + successCount + "\nfailedEvents:\n" + failedEvents.toString() + "\nerror:\n" + errorString:String);
   }
-});
+);
 ```
 
-In the example, we we can see an in-line example of handling the case. If events are all successfully sent, the `onSuccess` method returns the number of successful events sent. If there were any failures, the `onFailure` method returns the successful events sent (if any) and a *list of events* that failed to be sent (i.e. the HTTP state code did not return 200).
+In the example, we can see in-line handling of the both cases. If events are all successfully sent, the success callback method receives the number of successful events sent. If there were any failures, the failure callback method receives the number of successful events sent (if any) and a *Array of events* that failed to be sent (i.e. the HTTP state code did not return 200). In addition, in the case of failure, an additional parameter is provided with the text of the network or security error that caused the failure.
 
 [Back to top](#top)
 
