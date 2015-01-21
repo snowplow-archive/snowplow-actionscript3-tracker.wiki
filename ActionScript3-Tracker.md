@@ -1,7 +1,5 @@
 <a name="top" />
 
-**WARNING: IN PROGRESS!**
-
 [**HOME**](Home) > [**SNOWPLOW TECHNICAL DOCUMENTATION**](Snowplow technical documentation) > [**Trackers**](trackers) > Actionscript 3 (AS3) Tracker
 
 ## Contents
@@ -55,7 +53,7 @@ The tracker should be straightforward to use if you are comfortable with AS3 dev
 <a name="init" />
 ## 2 Initialization
 
-Assuming you have completed the [[Actionscript 3 Tracker Setup]] for your project, you are now ready to initialize the AS3 Tracker.
+Assuming you have completed the [Actionscript 3 Tracker Setup](./ActionScript3-Tracker-Setup) for your project, you are now ready to initialize the AS3 Tracker.
 
 <a name="importing" />
 ### 2.1 Importing the module
