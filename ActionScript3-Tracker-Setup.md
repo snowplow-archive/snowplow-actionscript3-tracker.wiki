@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 2: setup a Tracker**](Setting-up-a-Tracker) > [**Actionscript 3 tracker**](as3-tracker-setup)
+[**HOME**](Home) > [**SNOWPLOW SETUP GUIDE**](Setting-up-Snowplow) > [**Step 2: setup a Tracker**](Setting-up-a-Tracker) > [**Actionscript 3 Tracker**](as3-tracker-setup)
 
 ## Contents
 
@@ -17,9 +17,9 @@
 <a name="overview" />
 ## 1. Overview
 
-The [Snowplow Java Tracker](https://github.com/snowplow/snowplow-java-tracker) lets you add analytics to your [Java] [java]-based desktop and server apps, servlets and games. It does not (yet) support Android.
+The [Snowplow Actionscript 3 (AS3) Tracker](https://github.com/snowplow/snowplow-actionscript3-tracker) allows you to track Snowplow events from a Flash movie, Flex application or Adobe AIR application.
 
-The Tracker should be relatively straightforward to setup if you are familiar with Java development.
+The Tracker is straightforward to setup.
 
 Ready? Let's get started.
 
@@ -31,14 +31,16 @@ Ready? Let's get started.
 <a name="compatibility" />
 ### 2.1 Tracker compatibility
 
-The Snowplow Java Tracker has been built and tested using JDK6 (JRE 1.6), so should work within any Java application built using JDK6 upwards.
+The Snowplow AS3 Tracker has been built, tested and compiled using the Adobe Flex 3.5 SDK, but is not dependent on Flex. You can use it in pure Actionscript projects.
+
+It is compatible with Flash Player 9.0.124 and later.
 
 [Back to top](#top)
 
 <a name="dependencies" />
 ### 2.2 Dependencies
 
-To minimize jar bloat, we have tried to keep external dependencies to a minimum. For the full list of dependencies, please see our [Gradle build file] [gradle-build].
+There are no external dependencies. The FlashBuilder project includes any necessary external classes, and the binary swc file is standalone, ready to be referenced in your AS3 code.
 
 [Back to top](#top)
 
@@ -90,46 +92,6 @@ Then add into your project's `pom.xml`:
 </dependency>
 ```
 
-<a name="gradle" />
-### 3.3 Gradle
+Done? Now read the [Actionscript 3 Tracker API](./ActionScript3-Tracker) to start tracking events.
 
-If you are using Gradle in your own Java application, then add our Maven repository in your `build.gradle` file:
-
-```groovy
-repositories {
-    ...
-    maven {
-        url "http://maven.snplow.com/releases"
-    }
-}
-```
-
-Then add into the same file:
-
-```groovy
-dependencies {
-    ...
-    // Snowplow Java Tracker
-    compile 'com.snowplowanalytics:snowplow-java-tracker:0.6.0'
-}
-```
-
-<a name="sbt" />
-### 3.4 SBT
-
-The Snowplow Java Tracker is also usable from Scala. Add this to your SBT config:
-
-```scala
-// Resolvers
-val snowplowRepo = "SnowPlow Repo" at "http://maven.snplow.com/releases/"
-
-// Dependency
-val snowplowTracker = "com.snowplowanalytics"  % "snowplow-java-tracker"  % "0.6.0"
-```
-
-Done? Now read the [Java/Android Tracker API](Android-and-Java-Tracker) to start tracking events.
-
-[java]: http://www.java.com/en/
-
-[gradle-build]: https://github.com/snowplow/snowplow-java-tracker/blob/master/build.gradle
-[maven-snplow]: http://maven.snplow.com 
+[flash]: http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/
