@@ -199,9 +199,9 @@ Both numbers should be positive integers; note the order is width followed by he
 t1.setScreenResolution(1366, 768)
 ```
 
-You can get these values by referencing [flash.system.Capabilities.screenResolutionX](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/system/Capabilities.html#screenResolutionX) and [flash.system.Capabilities.screenResolutionY](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/system/Capabilities.html#screenResolutionY), although they will only reflect the dimensions of the main screen.
+You can get these values by referencing [flash.system.Capabilities.screenResolutionX][screenResolutionX] and [flash.system.Capabilities.screenResolutionY][screenResolutionY], although they will only reflect the dimensions of the main screen.
 
-Alternatively, if your AS3 code has script access via [ExternalInterface](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html), you can use Javascript to query these values from the browser or other player context.
+Alternatively, if your AS3 code has script access via [ExternalInterface][externalInterface], you can use Javascript to query these values from the browser or other player context.
 
 [Back to top](#top)
 
@@ -601,8 +601,8 @@ payload.setData(trackerPayload);
 
 [Back to top](#top)
 
-[jsonschema]: http://snowplowanalytics.com/blog/2014/05/13/introducing-schemaver-for-semantic-versioning-of-schemas/
-[self-describing-jsons]: http://snowplowanalytics.com/blog/2014/05/15/introducing-self-describing-jsons/
-[java-0.5]: https://github.com/snowplow/snowplow/wiki/Android-v0.1-and-Java-Tracker-v0.5
-[java-0.4]: https://github.com/snowplow/snowplow/wiki/Java-Tracker-v0.4
+[screenResolutionX]: http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/system/Capabilities.html#screenResolutionX
+[screenResolutionY]:
+http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/system/Capabilities.html#screenResolutionY
+[externalInterface]: http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html
 [base64]: https://en.wikipedia.org/wiki/Base64
