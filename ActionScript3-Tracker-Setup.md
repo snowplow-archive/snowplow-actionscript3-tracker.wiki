@@ -10,14 +10,12 @@
   - 2.2 [Dependencies](#dependencies)
 - 3. [Setup](#setup)
   - 3.1 [Hosting](#hosting)
-  - 3.2 [Maven](#maven)
-  - 3.3 [Gradle](#gradle)
-  - 3.4 [SBT](#sbt)
+  - 3.2 [FlashBuilder](#flashbuilder)
 
 <a name="overview" />
 ## 1. Overview
 
-The [Snowplow Actionscript 3 (AS3) Tracker](https://github.com/snowplow/snowplow-actionscript3-tracker) allows you to track Snowplow events from a Flash movie, Flex application or Adobe AIR application.
+The [Snowplow Actionscript 3 (AS3) Tracker][github-snowplow-as3] allows you to track Snowplow events from a Flash movie, Flex application or Adobe AIR application.
 
 The Tracker is straightforward to setup.
 
@@ -40,7 +38,7 @@ It is compatible with Flash Player 9.0.124 and later.
 <a name="dependencies" />
 ### 2.2 Dependencies
 
-There are no external dependencies. The FlashBuilder project includes any necessary external classes, and the binary swc file is standalone, ready to be referenced in your AS3 code.
+There are no external dependencies. The FlashBuilder project includes any necessary external classes, and the binary swc file is standalone, ready to be included in your project and referenced in your AS3 code.
 
 [Back to top](#top)
 
@@ -50,48 +48,26 @@ There are no external dependencies. The FlashBuilder project includes any necess
 <a name="hosting" />
 ### 3.1 Hosting
 
-The Tracker is published to Snowplow's [hosted Maven repository] [maven-snplow], which should make it easy to add it as a dependency into your own Java app.
+The Tracker is available as source code for inclusion and compilation in your project, or as a binary .SWC file which you can just add to your project as is.
 
-The current version of the Snowplow Java Tracker is 0.6.0.
+The binary is published to Snowplow's [hosted Bintray repository][bintray-snowplow-as3].
 
-<a name="maven" />
-### 3.2 Maven
+The source code is available on [Snowplow's GitHub repository][github-snowplow-as3].
 
-If you are using Maven for building your Java application, then add the following code into your `HOME/.m2/settings.xml` to be able to use this repository:
+The current version of the Snowplow Java Tracker is 1.0.0.
 
-```xml
-<settings>
-  <profiles>
-    <profile>
-      <!-- ... -->
-      <repositories>
-        <repository>
-          <id>com.snowplowanalytics</id>
-          <name>SnowPlow Analytics</name>
-          <url>http://maven.snplow.com/releases</url>
-          <releases>
-            <enabled>true</enabled>
-          </releases>
-          <snapshots>
-            <enabled>true</enabled>
-          </snapshots>
-        </repository>
-      </repositories>
-    </profile>
-  </profiles>
-</settings>
-```
+<a name="flashbuilder" />
+### 3.2 FlashBuilder
 
-Then add into your project's `pom.xml`:
+If you are using FlashBuilder for building your Flash application, then either:
 
-```xml
-<dependency>
-    <groupId>com.snowplowanalytics</groupId>
-    <artifactId>snowplow-java-tracker</artifactId>
-    <version>0.6.0</version>
-</dependency>
-```
+1. Download the binary (.SWC) file and include it in your project under "Properties > Build Path > Library Path > Add SWC..."  
+
+or 
+
+2. Download the project source code and import the FlashBuilder project using "Import > Other... > Existing Projects into Workspace". Then link this new project to your project using "Properties > Build Path > Library Path > Add Project..."
 
 Done? Now read the [Actionscript 3 Tracker API](./ActionScript3-Tracker) to start tracking events.
 
 [flash]: http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/
+[github-snowplow-as3]: https://github.com/snowplow/snowplow-actionscript3-tracker
