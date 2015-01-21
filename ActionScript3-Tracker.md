@@ -41,7 +41,6 @@
 - 6 [Payload](#payload)
   - 6.1 [Tracker Payload](#tracker-payload)
   - 6.2 [Schema Payload](#schema-payload)
-- 7 [Logging](#logging)
 
 <a name="overview" />
 ## 1. Overview
