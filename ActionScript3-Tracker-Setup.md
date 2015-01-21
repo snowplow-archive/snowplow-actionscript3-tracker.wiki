@@ -71,3 +71,4 @@ Done? Now read the [Actionscript 3 Tracker API](./ActionScript3-Tracker) to star
 
 [flash]: http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/
 [github-snowplow-as3]: https://github.com/snowplow/snowplow-actionscript3-tracker
+[bintray-snowplow-as3]: http://dl.bintray.com/snowplow/snowplow-generic/snowplow_actionscript3_tracker_0.1.0.zip
