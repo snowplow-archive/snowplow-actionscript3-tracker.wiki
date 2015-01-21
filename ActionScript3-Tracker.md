@@ -577,7 +577,7 @@ A Payload interface is used for implementing a [TrackerPayload](#tracker-payload
 <a name="tracker-payload" />
 ### 6.1 Tracker Payload
 
-A TrackerPayload is used internally within the Java Tracker to create the tracking event payloads that are passed to an Emitter to be sent accordingly.
+A TrackerPayload is used internally within the AS3 Tracker to create the tracking event payloads that are passed to an Emitter to be sent accordingly.
 
 [Back to top](#top)
 
@@ -591,34 +591,16 @@ This is mainly used under the hood, in the Tracker class but is useful to know i
 Here's a short example:
 ```java
 // This is our TrackerPayload that we created
-TrackerPayload trackerPayload = new TrackerPayload();
+var payload:IPayload = new TrackerPayload();
 trackerPayload.add("key", "value");
 
 // We wrap that payload in a SchemaPayload before sending it.
-SchemaPayload schemaPayload = new SchemaPayload();
-schemaPayload.setData(trackerPayload);
-schemaPayload.setSchema("iglu:com.snowplowanalytics.snowplow/example/jsonschema/1-0-0");
+var payload:SchemaPayload = new SchemaPayload();
+payload.setSchema(Constants.SCHEMA_SCREEN_VIEW);
+payload.setData(trackerPayload);
 ```
 
 [Back to top](#top)
-
-<a name="logging" />
-## 7. Logging
-
-Logging in the Tracker is done using SLF4J. Majority of the logging set as `DEBUG` so will not overly populate your own logging.
-
-### Android Only
-
-Logging in the Android Tracker uses Android's [native logger](https://developer.android.com/reference/android/util/Log.html) set as `DEBUG` or `ERROR` with the [`tag`](https://developer.android.com/reference/android/util/Log.html#d(java.lang.String, java.lang.String)) as the class name.
-
-For example:
-```java
-private final String TAG = Emitter.class.getName();
-Log.e(TAG, "Cannot change RequestMethod: Asynchronous requests only available.");
-```
-
-[Back to top](#top)
-
 
 [jsonschema]: http://snowplowanalytics.com/blog/2014/05/13/introducing-schemaver-for-semantic-versioning-of-schemas/
 [self-describing-jsons]: http://snowplowanalytics.com/blog/2014/05/15/introducing-self-describing-jsons/
