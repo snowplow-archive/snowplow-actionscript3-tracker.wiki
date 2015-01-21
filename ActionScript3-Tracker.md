@@ -208,7 +208,7 @@ Alternatively, if your AS3 code has script access via [ExternalInterface][extern
 <a name="set-viewport-dimensions" />
 ### 3.4 Set viewport dimensions with `setViewport`
 
-If your AS3 code has access to the viewport dimensions (by calling Javascript code through [ExternalInterface](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html)), then you can pass this in to Snowplow too:
+If your AS3 code has access to the viewport dimensions (by calling Javascript code through [ExternalInterface][externalInterface]), then you can pass this in to Snowplow too:
 
 ```java
 s.setViewport( {{WIDTH}}, {{HEIGHT}} )
@@ -225,7 +225,7 @@ s.setViewport(300, 200)
 <a name="set-color-depth" />
 ### 3.5 Set color depth with `setColorDepth`
 
-If your AS3 code has access to the bit depth of the device's color palette for displaying images (by calling Javascript's screen.colorDepth via [ExternalInterface](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/external/ExternalInterface.html)), then you can pass this in to Snowplow too:
+If your AS3 code has access to the bit depth of the device's color palette for displaying images (by calling Javascript's screen.colorDepth via [ExternalInterface][externalInterface]), then you can pass this in to Snowplow too:
 
 ```java
 s.setColorDepth( {{BITS PER PIXEL}} )
