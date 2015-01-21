@@ -28,11 +28,12 @@
     - 4.1.1 [Custom contexts](#custom-contexts)
     - 4.1.2 [Optional timestamp argument](#tstamp-arg)
     - 4.1.3 [Tracker method return values](#return-values)
-  - 4.2 [`trackScreenView()`](#screen-view)
-  - 4.3 [`trackEcommerceTransaction()`](#ecommerce-transaction)
-    - 4.3.1 [`TransactionItem`](#ecommerce-transactionitem)
-  - 4.4 [`trackStructuredEvent()`](#struct-event)
-  - 4.5 [`trackUnstructuredEvent()`](#unstruct-event)
+  - 4.2 [`trackPageView()`](#page-view)
+  - 4.3 [`trackScreenView()`](#screen-view)
+  - 4.4 [`trackEcommerceTransaction()`](#ecommerce-transaction)
+    - 4.4.1 [`TransactionItem`](#ecommerce-transactionitem)
+  - 4.5 [`trackStructuredEvent()`](#struct-event)
+  - 4.6 [`trackUnstructuredEvent()`](#unstruct-event)
 - 5 [Sending event: `Emitter`](#emitters)
   - 5.1 [Using a buffer](#buffer)
   - 5.2 [Choosing the HTTP method](#http-method)
@@ -344,8 +345,30 @@ To be confirmed. As of now, trackers do not return anything.
 
 [Back to top](#top)
 
+<a name="page-view" />
+### 4.2 Track page views with `trackPageView()`
+
+Use `trackPageView()` to track a user viewing a screen within your Flash app, in the case where the screen behaves like a web page and has its own unique url that appears in the browser's address bar. Arguments are:
+
+| **Argument** | **Description**                     | **Required?** | **Validation**          |
+|-------------:|:------------------------------------|:--------------|:------------------------|
+| `name`       | Human-readable name for this screen | No            | String                  |
+| `id`         | Unique identifier for this screen   | No            | String                  |
+| `context`    | Custom context for the event        | No            | Array<SchemaPayload>    |
+| `timestamp`  | Optional timestamp for the event    | No            | Number                  |
+
+Example:
+
+```java
+tracker.trackPageView("www.mysite.com#page3", "Page Three", "www.me.com", contextList);
+```
+
+In Flash, the more common case is to use [trackScreenView](#screen-view).
+
+[Back to top](#top)
+
 <a name="screen-view" />
-### 4.2 Track screen views with `trackScreenView()`
+### 4.3 Track screen views with `trackScreenView()`
 
 Use `trackScreenView()` to track a user viewing a screen (or equivalent) within your app. Arguments are:
 
@@ -365,7 +388,7 @@ t1.trackScreenView("HUD > Save Game", "screen23", contextList, 123456);
 [Back to top](#top)
 
 <a name="ecommerce-transaction" />
-### 4.3 Track ecommerce transactions with `trackEcommerceTransaction()`
+### 4.4 Track ecommerce transactions with `trackEcommerceTransaction()`
 
 Use `trackEcommerceTransaction()` to track an ecommerce transaction.
 
@@ -391,7 +414,7 @@ The `items` argument is a `List` of individual `TransactionItem` elements repres
 [Back to top](#top)
 
 <a name="ecommerce-transactionitem" />
-### 4.3.1 Ecommerce TransactionItem with `trackEcommerceTransaction()`
+### 4.4.1 Ecommerce TransactionItem with `trackEcommerceTransaction()`
 
 To instantiate a TransactionItem in your code, simply use the following constructor signature:
 
@@ -424,7 +447,7 @@ t1.trackEcommerceTransaction("6a8078be", 300, "my_affiliate", 30, 10, "Boston", 
 [Back to top](#top)
 
 <a name="struct-event" />
-### 4.4 Track structured events with `trackStructuredEvent()`
+### 4.5 Track structured events with `trackStructuredEvent()`
 
 Use `trackStructuredEvent()` to track a custom event happening in your app which fits the Google Analytics-style structure of having up to five fields (with only the first two required):
 
@@ -447,7 +470,7 @@ t1.trackStructuredEvent(category:String, action:String, label:String, property:S
 [Back to top](#top)
 
 <a name="unstruct-event" />
-### 4.5 Track unstructured events with `trackUnstructuredEvent()`
+### 4.6 Track unstructured events with `trackUnstructuredEvent()`
 
 Custom unstructured events are a flexible tool that enable Snowplow users to define their own event types and send them into Snowplow.
 
