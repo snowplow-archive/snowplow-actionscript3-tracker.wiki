@@ -97,12 +97,12 @@ var t1:Tracker = new Tracker(emitter, "AF003", "buttfront", user1Subject, this.s
 <a name="emitter" />
 #### 2.2.1 `emitter`
 
-The emitter to which the tracker will send events. See [Emitters](#emitter) for more on emitter configuration.
+The emitter to which the tracker will send events. See [Emitters](#5-sending-event-emitter) for more on emitter configuration.
 
 <a name="subject" />
 #### 2.2.2 `subject`
 
-The user which the Tracker will track. This should be an instance of the [Subject](#subject) class. You don't need to set this during Tracker construction; you can use the `Tracker.setSubject` method afterwards. In fact, you don't need to create a subject at all. If you don't, though, your events won't contain user-specific data such as timezone and language.
+The user which the Tracker will track. This should be an instance of the [Subject](#3-adding-extra-data-the-subject-class) class. You don't need to set this during Tracker construction; you can use the `Tracker.setSubject` method afterwards. In fact, you don't need to create a subject at all. If you don't, though, your events won't contain user-specific data such as timezone and language.
 
 
 <a name="namespace" />
