@@ -54,7 +54,7 @@ The binary is published to Snowplow's [hosted Bintray repository][bintray-snowpl
 
 The source code is available on [Snowplow's GitHub repository][github-snowplow-as3].
 
-The current version of the Snowplow AS3 Tracker is 1.0.0.
+The current version of the Snowplow AS3 Tracker is 0.1.0.
 
 <a name="flashbuilder" />
 ### 3.2 FlashBuilder
