@@ -73,7 +73,7 @@ That's it - you are now ready to initialize a Tracker instance.
 <a name="create-tracker" />
 ### 2.2 Creating a Tracker
 
-To instantiate a tracker in your code (can be global or local to the process being tracked) simply instantiate the `Tracker` interface with one of the following:
+To instantiate a tracker in your code simply instantiate the `Tracker` interface:
 
 ```java
 Tracker(emitter:Emitter, namespace:String, appId:String, subject:Subject, stage:Stage = null, base64Encoded:Boolean = true)
