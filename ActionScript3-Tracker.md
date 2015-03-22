@@ -131,7 +131,7 @@ You can change the platform by calling:
 tracker.setPlatform("cnsl");
 ```
 
-For a full list of supported platforms, please see the [[Snowplow Tracker Protocol]].
+For a full list of supported platforms, please see the [Snowplow Tracker Protocol](snowplow-tracker-protocol).
 
 [Back to top](#top)
 
